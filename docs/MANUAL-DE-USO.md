@@ -171,7 +171,8 @@ e historial (quién la marcó, notas, cambios de fecha). Desde ahí, según tu r
   tampoco se puede deshacer.
 - **Cambiar fecha** (quienes son del departamento): mueve **solo esa ocurrencia** a otro día. No
   cambia el resto de la agenda ni otros locales. Si la tarea está compartida con
-  otro departamento, se mueve en los dos.
+  otro departamento, se mueve en los dos. No se puede mover a un día que ya tiene esa
+  misma tarea en ese local (quedaría duplicada): elegí otro día.
 - **Editar** (quienes son del departamento): cambiar el nombre de la tarea (en todos sus
   locales), el responsable en ese local, o la frecuencia en ese local.
 

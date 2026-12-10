@@ -257,7 +257,7 @@ export default async function instanciasRoutes(fastify) {
     if (!departamento) return
 
     const usuario = await fastify.db.extUser.findUnique({ where: { id: request.user.id } })
-    const { evento, noExiste, yaEstaba, propagadas } = await reprogramarInstanciaYPropagar(fastify, {
+    const { evento, noExiste, yaEstaba, ocupada, propagadas } = await reprogramarInstanciaYPropagar(fastify, {
       calendarId: departamento.id_calendar_google,
       instanceId: request.params.instanceId,
       emailUsuario: usuario.email,
@@ -266,6 +266,10 @@ export default async function instanciasRoutes(fastify) {
     })
     if (noExiste) return reply.code(404).send({ error: 'La tarea no existe' })
     if (yaEstaba) return reply.code(409).send({ error: 'Esa tarea ya está cerrada, no se puede reprogramar' })
+    if (ocupada) {
+      const [a, m, d] = fecha.split('-')
+      return reply.code(409).send({ error: `Esta tarea ya está el ${d}/${m}/${a}. Elegí otro día para no duplicarla.` })
+    }
     return { evento, propagadas }
   })
 

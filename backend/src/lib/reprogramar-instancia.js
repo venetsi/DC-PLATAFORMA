@@ -36,6 +36,14 @@ export async function reprogramarInstanciaYPropagar(deps, {
     return { evento: actual, noExiste: false, yaEstaba: false, propagadas: [] }
   }
 
+  // Si ese dia ya tiene la misma tarea (mismo local), moverla ahi la duplica:
+  // paso real en PDP Perros (diciembre de 2026), que se corria de dia en dia
+  // hasta caer sobre la del dia siguiente. Cuenta tambien si la de ese dia ya
+  // esta cerrada: igual quedarian dos.
+  if (idAsignacion && await gcal.buscarInstanciaPorFecha({ calendarId, idAsignacion, fechaISO: nuevaFecha })) {
+    return { evento: actual, noExiste: false, yaEstaba: false, ocupada: true, propagadas: [] }
+  }
+
   const ahoraISO = ahora.toISOString()
   const logLine = `${ahoraISO} - REPROGRAMADA de ${fechaVieja} a ${nuevaFecha} por ${emailUsuario}${motivo ? `: ${motivo}` : ''}`
 
